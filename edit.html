@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="register.html">Register</a> |
+        <a href="login.html">Login</a> |
+        <a href="addstudent.html">Add Student</a> |
+        <a href="viewstudents.html">View Students</a> |
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+
+    <div class="edit">
+        <form onsubmit="return validateUpdate()">
+
+            <h2>Edit Student</h2>
+
+            <label>Name:</label>
+            <input type="text" id="name" placeholder="Enter Name" required>
+            <br><br>
+
+            <label>Roll No:</label>
+            <input type="text" id="rno" placeholder="Enter Roll No" required>
+            <br><br>
+
+            <label>Branch:</label>
+            <input type="text" id="branch" placeholder="Enter Branch" required>
+            <br><br>
+
+            <label>CGPA:</label>
+            <input type="text" id="cgpa" placeholder="Enter CGPA" required>
+            <br><br>
+
+            <input type="submit" value="Update Student">
+
+        </form>
+    </div>
+
+    <script>
+        let students = JSON.parse(localStorage.getItem("students")) || [];
+        let editIndex = localStorage.getItem("editIndex");
+        if (editIndex !== null && students[editIndex]) {
+            document.getElementById("name").value =students[editIndex].name;
+            document.getElementById("rno").value =students[editIndex].roll;
+
+            document.getElementById("branch").value =students[editIndex].branch;
+
+            document.getElementById("cgpa").value =students[editIndex].cgpa;
+        }
+
+        function validateUpdate() {
+
+            let name = document.getElementById("name").value.trim();
+            let roll = document.getElementById("rno").value.trim();
+            let branch = document.getElementById("branch").value.trim();
+            let cgpa = parseFloat(document.getElementById("cgpa").value);
+
+            if (name.length < 3) {
+                alert("Name must contain at least 3 characters");
+                return false;
+            }
+
+            if (!/^\d+$/.test(roll)) {
+                alert("Roll Number must contain only digits");
+                return false;
+            }
+
+            if (branch === "") {
+                alert("Enter Branch");
+                return false;
+            }
+
+            if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+                alert("CGPA must be between 0 and 10");
+                return false;
+            }
+
+            students[editIndex] = {
+                name: name,
+                roll: roll,
+                branch: branch,
+                cgpa: cgpa
+            };
+
+            localStorage.setItem("students",JSON.stringify(students));
+            localStorage.removeItem("editIndex");
+            alert("Student Details Updated Successfully");
+            window.location.href = "viewstudents.html";
+            return false;
+        }
+
+    </script>
+
+</body>
+
+</html>

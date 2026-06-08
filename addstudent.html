@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        function validateStudent() {
+            let name = document.getElementById("name").value.trim();
+            let roll = document.getElementById("rno").value.trim();
+            let branch = document.getElementById("branch").value.trim();
+            let cgpa = document.getElementById("cgpa").value.trim();
+
+            if (name.length < 3) {
+                alert("Name must contain at least 3 characters");
+                return false;
+            }
+
+            if (!/^\d+$/.test(roll)) {
+                alert("Roll Number must contain only digits");
+                return false;
+            }
+
+            if (branch === "") {
+                alert("Enter Branch");
+                return false;
+            }
+
+            let cgpaValue = parseFloat(cgpa);
+
+            if (isNaN(cgpaValue) || cgpaValue < 0 || cgpaValue > 10) {
+                alert("CGPA must be between 0 and 10");
+                return false;
+            }
+
+            let student = {
+                name: name,
+                roll: roll,
+                branch: branch,
+                cgpa: cgpaValue
+            };
+
+            let students = JSON.parse(localStorage.getItem("students")) || [];
+
+            students.push(student);
+
+            localStorage.setItem("students", JSON.stringify(students));
+
+            alert("Student Added Successfully!");
+
+            window.location.href = "viewstudents.html";
+
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="register.html">Register</a> |
+        <a href="login.html">Login</a> |
+        <a href="addstudent.html">Add Student</a> |
+        <a href="viewstudents.html">View Students</a> |
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+
+    <div class="add">
+        <form onsubmit="return validateStudent()">
+
+            <h2>Add Student</h2>
+
+            Name:<br><input type="text" id="name" placeholder="Enter Name" required><br>
+            Roll No:<br><input type="text" id="rno" placeholder="Enter Roll No" required><br>
+            Branch:<br><input type="text" id="branch" placeholder="Enter Branch" required><br>
+            CGPA:<br><input type="text" id="cgpa" placeholder="Enter CGPA" required><br>
+            <input type="submit" value="Add Student">
+        </form>
+    </div>
+</body>
+</html>
